@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Se Notes — by Shubham</title>
+<meta name="description" content="YouTube video ka link daalo, Gujarati / Hindi / English me exam-ready notes pao. By Shubham.">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{
+    --bg:#0b0f14; --card:#12181f; --card2:#171e27; --line:#232d38;
+    --txt:#e8eef4; --mut:#93a3b1; --acc:#22c55e; --acc2:#16a34a; --warn:#f59e0b; --err:#ef4444;
+  }
+  body{ background:var(--bg); color:var(--txt); font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; min-height:100vh; }
+  .wrap{ max-width:760px; margin:0 auto; padding:22px 16px 60px; }
+  header{ text-align:center; padding:26px 0 8px; }
+  .logo{ font-size:40px; }
+  h1{ font-size:30px; font-weight:800; letter-spacing:.3px; margin-top:6px; }
+  h1 span{ color:var(--acc); }
+  .by{ color:var(--mut); margin-top:4px; font-size:14px; }
+  .tag{ margin:14px auto 0; max-width:520px; color:#c6d2dd; font-size:15px; line-height:1.55; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-top:22px; }
+  label{ display:block; font-size:13px; color:var(--mut); margin-bottom:8px; font-weight:600; letter-spacing:.4px; text-transform:uppercase; }
+  input[type=text]{ width:100%; background:var(--card2); border:1px solid var(--line); border-radius:12px; color:var(--txt); padding:14px; font-size:16px; outline:none; }
+  input[type=text]:focus{ border-color:var(--acc); }
+  .langs{ display:flex; gap:8px; margin-top:16px; }
+  .lang{ flex:1; padding:12px 6px; text-align:center; border-radius:12px; border:1px solid var(--line); background:var(--card2); cursor:pointer; font-size:15px; font-weight:600; color:var(--mut); user-select:none; }
+  .lang.on{ border-color:var(--acc); color:#fff; background:#14532d; }
+  .go{ width:100%; margin-top:16px; padding:15px; border:none; border-radius:12px; background:var(--acc); color:#04150a; font-size:17px; font-weight:800; cursor:pointer; }
+  .go:disabled{ opacity:.55; cursor:wait; }
+  .go:active{ background:var(--acc2); }
+  .ex{ margin-top:12px; text-align:center; font-size:13px; color:var(--mut); }
+  .ex a{ color:var(--acc); cursor:pointer; text-decoration:underline; }
+  .status{ margin-top:16px; display:none; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:15px; line-height:1.6; }
+  .status .step{ color:var(--mut); }
+  .status .step.done{ color:var(--acc); }
+  .status .step.now{ color:#fff; }
+  .err{ display:none; margin-top:16px; background:#2a1215; border:1px solid #7f1d1d; color:#fecaca; border-radius:14px; padding:14px 16px; font-size:15px; line-height:1.55; }
+  .out{ display:none; margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; }
+  .out h2{ font-size:21px; margin:18px 0 8px; color:var(--acc); }
+  .out h2:first-child{ margin-top:0; }
+  .out h3{ font-size:17px; margin:14px 0 6px; }
+  .out p{ line-height:1.65; margin:6px 0; font-size:15.5px; }
+  .out ul,.out ol{ margin:6px 0 10px 20px; line-height:1.65; font-size:15.5px; }
+  .out li{ margin:3px 0; }
+  .out table{ border-collapse:collapse; margin:10px 0; width:100%; font-size:14.5px; }
+  .out th,.out td{ border:1px solid var(--line); padding:7px 9px; text-align:left; }
+  .out th{ background:var(--card2); }
+  .btns{ display:flex; gap:10px; margin-top:18px; }
+  .btns button{ flex:1; padding:13px; border-radius:12px; border:1px solid var(--acc); background:transparent; color:var(--acc); font-size:15px; font-weight:700; cursor:pointer; }
+  .btns button:active{ background:#14532d; color:#fff; }
+  footer{ text-align:center; color:var(--mut); font-size:13px; margin-top:34px; line-height:1.7; }
+  .spin{ display:inline-block; width:14px; height:14px; border:2px solid var(--mut); border-top-color:var(--acc); border-radius:50%; animation:sp 1s linear infinite; vertical-align:-2px; margin-right:7px; }
+  @keyframes sp{ to{ transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">🎬📝</div>
+    <h1>Video Se <span>Notes</span></h1>
+    <div class="by">by Shubham</div>
+    <p class="tag">YouTube video ka link daalo — <b>Gujarati, Hindi ya English</b> me exam-ready notes, summary aur IMP points, bilkul free.</p>
+  </header>
+
+  <div class="card">
+    <label for="url">YouTube Video Link</label>
+    <input type="text" id="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off">
+    <label style="margin-top:16px;">Notes ki bhasha</label>
+    <div class="langs">
+      <div class="lang on" data-lang="gu">ગુજરાતી</div>
+      <div class="lang" data-lang="hi">हिन्दी</div>
+      <div class="lang" data-lang="en">English</div>
+    </div>
+    <button class="go" id="go">📝 Notes Banao</button>
+    <div class="ex">Pehli baar try kar rahe ho? <a id="exlink">Is example video ke notes banao →</a></div>
+  </div>
+
+  <div class="status" id="status"></div>
+  <div class="err" id="err"></div>
+
+  <div class="out" id="out">
+    <div id="notes"></div>
+    <div class="btns">
+      <button id="copy">📋 Copy Notes</button>
+      <button id="dl">⬇️ Download</button>
+    </div>
+  </div>
+
+  <footer>
+    Jis video me subtitles (CC) hote hai, usi ke notes bante hai.<br>
+    Made with ❤️ by <b>Shubham</b>
+  </footer>
+</div>
+
+<script>
+const WORKER = "https://shubham-ai.khalashshubham.workers.dev";
+const CAPTION_SOURCES = [
+  "https://yt.chocolatemoo53.com"
+];
+const EXAMPLE = "https://www.youtube.com/watch?v=sMypj3CJkqY";
+
+let LANG = "gu";
+let lastNotes = "";
+
+const LANGCFG = {
+  gu: { instruct: "Bhasha: Gujarati (Gujarati lipi me likho).", sum: "ટૂંકો સાર", notes: "પૂરી નોટ્સ", imp: "IMP પોઈન્ટ્સ" },
+  hi: { instruct: "Bhasha: Hindi (Devanagari lipi me likho).", sum: "संक्षेप सार", notes: "पूरे नोट्स", imp: "IMP पॉइंट्स" },
+  en: { instruct: "Language: English.", sum: "Summary", notes: "Full Notes", imp: "IMP Points" }
+};
+
+document.querySelectorAll(".lang").forEach(el => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".lang").forEach(e => e.classList.remove("on"));
+    el.classList.add("on");
+    LANG = el.dataset.lang;
+  });
+});
+document.getElementById("exlink").addEventListener("click", () => {
+  document.getElementById("url").value = EXAMPLE;
+  document.getElementById("go").click();
+});
+
+function videoId(u) {
+  u = (u || "").trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(u)) return u;
+  const m = u.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|live\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+const statusEl = document.getElementById("status");
+const errEl = document.getElementById("err");
+const outEl = document.getElementById("out");
+let steps = [];
+function setSteps(list, nowIdx) {
+  statusEl.style.display = "block";
+  statusEl.innerHTML = list.map((s, i) =>
+    `<div class="step ${i < nowIdx ? "done" : i === nowIdx ? "now" : ""}">${i < nowIdx ? "✅" : i === nowIdx ? '<span class="spin"></span>' : "⏳"} ${s}</div>`
+  ).join("");
+}
+function showErr(msg) {
+  errEl.style.display = "block";
+  errEl.textContent = msg;
+  statusEl.style.display = "none";
+}
+function clearErr() { errEl.style.display = "none"; }
+
+async function fetchTimeout(url, ms, opts) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, { ...(opts || {}), signal: c.signal }); }
+  finally { clearTimeout(t); }
+}
+
+async function getTranscript(id) {
+  let lastErr = null;
+  for (const base of CAPTION_SOURCES) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await fetchTimeout(base + "/api/v1/captions/" + id, 45000);
+        if (!r.ok) throw new Error("list " + r.status);
+        const data = await r.json();
+        const caps = data.captions || [];
+        if (!caps.length) return { none: true };
+        const pref = ["hi", "en", "gu", "hi-orig"];
+        let track = null;
+        for (const p of pref) { track = caps.find(c => c.languageCode === p); if (track) break; }
+        if (!track) track = caps[0];
+        const vr = await fetchTimeout(base + track.url, 120000);
+        if (!vr.ok) throw new Error("vtt " + vr.status);
+        const vtt = await vr.text();
+        const lines = [];
+        for (let ln of vtt.split(/\r?\n/)) {
+          ln = ln.trim();
+          if (!ln || ln === "WEBVTT" || ln.includes("-->") || ln.startsWith("Kind:") || ln.startsWith("Language:")) continue;
+          ln = ln.replace(/<[^>]+>/g, "");
+          if (lines[lines.length - 1] !== ln) lines.push(ln);
+        }
+        const text = lines.join(" ").replace(/\s+/g, " ").trim();
+        if (text.length > 200) return { text };
+        throw new Error("empty transcript");
+      } catch (e) { lastErr = e; }
+    }
+  }
+  throw lastErr || new Error("caption fetch failed");
+}
+
+async function askAI(prompt) {
+  const r = await fetch(WORKER, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "user", content: prompt }] })
+  });
+  if (!r.ok) throw new Error("AI busy (" + r.status + ")");
+  const d = await r.json();
+  const out = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+  if (!out) throw new Error("AI empty");
+  return out.trim();
+}
+
+function fullPrompt(cfg, transcript) {
+  return "Neeche ek YouTube study video ka pura text (transcript) diya hai. Isse student ke liye exam-ready notes banao.\n" +
+    cfg.instruct + "\nFormat bilkul aisa rakho:\n" +
+    "## " + cfg.sum + "\n(4-5 line me pura video kya hai)\n" +
+    "## " + cfg.notes + "\n(topic ke hisaab se heading aur point-wise notes, saari important baatein aa jaye)\n" +
+    "## " + cfg.imp + "\n(exam me kaam aane wale sabse important points)\n" +
+    "Notes asaan shabdon me ho, kuch important chhoote nahi.\n\nTRANSCRIPT:\n" + transcript;
+}
+function chunkPrompt(cfg, part, i, n) {
+  return "Ye ek bade YouTube study video ke transcript ka hissa " + (i + 1) + "/" + n + " hai. Sirf is hisse ke point-wise notes banao.\n" +
+    cfg.instruct + "\nTopic ke hisaab se chhote heading aur points rakho. Summary ya IMP mat banao, sirf notes.\n\nTRANSCRIPT (hissa " + (i + 1) + "):\n" + part;
+}
+function mergePrompt(cfg, chunkNotes) {
+  return "Neeche ek YouTube study video ke alag-alag hisso ke notes diye hai. In sab ko milakar:\n" +
+    cfg.instruct + "\n(1) Pehle '## " + cfg.sum + "' heading ke neeche 4-5 line ka summary do.\n" +
+    "(2) Phir '## " + cfg.imp + "' heading ke neeche exam ke liye sabse important points do.\n" +
+    "Pure notes dobara mat likho.\n\nHISSO KE NOTES:\n" + chunkNotes;
+}
+
+function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function inline(s) { return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>"); }
+function render(md) {
+  const lines = md.split(/\r?\n/);
+  let html = "", inUl = false, inOl = false, inTbl = false;
+  const closeLists = () => { if (inUl) { html += "</ul>"; inUl = false; } if (inOl) { html += "</ol>"; inOl = false; } if (inTbl) { html += "</table>"; inTbl = false; } };
+  for (let raw of lines) {
+    const ln = raw.trim();
+    if (ln.startsWith("|") && ln.endsWith("|")) {
+      if (/^\|[\s:\-|]+\|$/.test(ln)) continue;
+      const cells = ln.slice(1, -1).split("|").map(c => inline(c.trim()));
+      if (!inTbl) { closeLists(); html += "<table>"; inTbl = true; html += "<tr>" + cells.map(c => "<th>" + c + "</th>").join("") + "</tr>"; }
+      else html += "<tr>" + cells.map(c => "<td>" + c + "</td>").join("") + "</tr>";
+      continue;
+    }
+    if (inTbl) { html += "</table>"; inTbl = false; }
+    if (/^#{1,2}\s/.test(ln)) { closeLists(); html += "<h2>" + inline(ln.replace(/^#+\s*/, "")) + "</h2>"; }
+    else if (/^#{3,}\s/.test(ln)) { closeLists(); html += "<h3>" + inline(ln.replace(/^#+\s*/, "")) + "</h3>"; }
+    else if (/^[-•]\s/.test(ln)) { if (!inUl) { closeLists(); html += "<ul>"; inUl = true; } html += "<li>" + inline(ln.replace(/^[-•]\s*/, "")) + "</li>"; }
+    else if (/^\d+[.)]\s/.test(ln)) { if (!inOl) { closeLists(); html += "<ol>"; inOl = true; } html += "<li>" + inline(ln.replace(/^\d+[.)]\s*/, "")) + "</li>"; }
+    else if (ln === "") { closeLists(); }
+    else { closeLists(); html += "<p>" + inline(ln) + "</p>"; }
+  }
+  closeLists();
+  return html;
+}
+
+document.getElementById("go").addEventListener("click", async () => {
+  clearErr();
+  outEl.style.display = "none";
+  const id = videoId(document.getElementById("url").value);
+  if (!id) { showErr("Ye YouTube link sahi nahi lag raha. Video ka sahi link daalo."); return; }
+  const btn = document.getElementById("go");
+  btn.disabled = true; btn.textContent = "⏳ Ruko, notes ban rahe hai...";
+  const stepList = ["Video ka text (subtitles) la raha hu — kabhi-kabhi 1-2 minute lagta hai, page band mat karna", "AI se notes banwa raha hu", "Notes taiyaar kar raha hu"];
+  try {
+    setSteps(stepList, 0);
+    const res = await getTranscript(id);
+    if (res.none) { showErr("Is video me subtitles (CC) nahi hai, isliye iske notes nahi ban payenge. Koi aisa video try karo jisme CC/subtitle ho — zyadatar study videos me hota hai."); return; }
+    setSteps(stepList, 1);
+    const cfg = LANGCFG[LANG];
+    const tr = res.text;
+    let notes;
+    if (tr.length <= 40000) {
+      notes = await askAI(fullPrompt(cfg, tr));
+    } else {
+      const chunks = [];
+      let pos = 0;
+      while (pos < tr.length) {
+        let end = Math.min(pos + 28000, tr.length);
+        if (end < tr.length) { const dot = tr.lastIndexOf("। ", end); const dot2 = tr.lastIndexOf(". ", end); end = Math.max(dot, dot2, pos + 20000); if (end <= pos) end = pos + 28000; }
+        chunks.push(tr.slice(pos, end)); pos = end;
+      }
+      const parts = [];
+      for (let i = 0; i < chunks.length; i++) {
+        setSteps(stepList, 1);
+        statusEl.innerHTML += `<div class="step now">Hissa ${i + 1}/${chunks.length} ke notes ban rahe hai...</div>`;
+        parts.push(await askAI(chunkPrompt(cfg, chunks[i], i, chunks.length)));
+      }
+      const head = await askAI(mergePrompt(cfg, parts.join("\n\n")));
+      const headParts = head.split("## " + cfg.imp);
+      const sumBlock = headParts[0].trim();
+      const impBlock = headParts.length > 1 ? "## " + cfg.imp + headParts.slice(1).join("## " + cfg.imp) : "";
+      notes = sumBlock + "\n\n## " + cfg.notes + "\n" + parts.join("\n\n") + (impBlock ? "\n\n" + impBlock : "");
+    }
+    setSteps(stepList, 2);
+    lastNotes = notes;
+    document.getElementById("notes").innerHTML = render(notes);
+    outEl.style.display = "block";
+    setTimeout(() => { statusEl.style.display = "none"; outEl.scrollIntoView({ behavior: "smooth" }); }, 600);
+  } catch (e) {
+    showErr("Notes nahi ban paye — server slow hai ya video ka text nahi mila. Ek baar phir 'Notes Banao' dabakar try karo.");
+  } finally {
+    btn.disabled = false; btn.textContent = "📝 Notes Banao";
+  }
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(lastNotes); document.getElementById("copy").textContent = "✅ Copy ho gaya!"; }
+  catch (e) { document.getElementById("copy").textContent = "Copy nahi hua, select karke copy karo"; }
+  setTimeout(() => document.getElementById("copy").textContent = "📋 Copy Notes", 2000);
+});
+document.getElementById("dl").addEventListener("click", () => {
+  const blob = new Blob([lastNotes], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "video-notes-by-shubham.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+</script>
+</body>
+</html>
