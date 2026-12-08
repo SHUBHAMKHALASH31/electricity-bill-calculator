@@ -152,50 +152,68 @@ async function fetchTimeout(url, ms, opts) {
   finally { clearTimeout(t); }
 }
 
-async function getTranscript(id) {
-  let lastErr = null;
-  for (const base of CAPTION_SOURCES) {
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const r = await fetchTimeout(base + "/api/v1/captions/" + id, 45000);
-        if (!r.ok) throw new Error("list " + r.status);
-        const data = await r.json();
-        const caps = data.captions || [];
-        if (!caps.length) return { none: true };
-        const pref = ["hi", "en", "gu", "hi-orig"];
-        let track = null;
-        for (const p of pref) { track = caps.find(c => c.languageCode === p); if (track) break; }
-        if (!track) track = caps[0];
-        const vr = await fetchTimeout(base + track.url, 120000);
-        if (!vr.ok) throw new Error("vtt " + vr.status);
-        const vtt = await vr.text();
-        const lines = [];
-        for (let ln of vtt.split(/\r?\n/)) {
-          ln = ln.trim();
-          if (!ln || ln === "WEBVTT" || ln.includes("-->") || ln.startsWith("Kind:") || ln.startsWith("Language:")) continue;
-          ln = ln.replace(/<[^>]+>/g, "");
-          if (lines[lines.length - 1] !== ln) lines.push(ln);
-        }
-        const text = lines.join(" ").replace(/\s+/g, " ").trim();
-        if (text.length > 200) return { text };
-        throw new Error("empty transcript");
-      } catch (e) { lastErr = e; }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function getTranscript(id, onRetry) {
+  const base = CAPTION_SOURCES[0];
+  let track = null, lastErr = null;
+  // Phase 1: subtitles ki list — server kabhi slow hota hai, 6 baar tak try
+  for (let a = 1; a <= 6 && !track; a++) {
+    try {
+      const r = await fetchTimeout(base + "/api/v1/captions/" + id, 30000);
+      if (!r.ok) throw new Error("list " + r.status);
+      const data = await r.json();
+      const caps = data.captions || [];
+      if (!caps.length) return { none: true };
+      const pref = ["hi", "en", "gu", "hi-orig"];
+      for (const p of pref) { track = caps.find(c => c.languageCode === p); if (track) break; }
+      if (!track) track = caps[0];
+    } catch (e) {
+      lastErr = e;
+      if (a < 6) { if (onRetry) onRetry("Server slow hai — phir try kar raha hu (" + (a + 1) + "/6)..."); await sleep(3000); }
+    }
+  }
+  if (!track) throw lastErr || new Error("caption list failed");
+  // Phase 2: pura text — 5 baar tak try
+  for (let a = 1; a <= 5; a++) {
+    try {
+      const vr = await fetchTimeout(base + track.url, 120000);
+      if (!vr.ok) throw new Error("vtt " + vr.status);
+      const vtt = await vr.text();
+      const lines = [];
+      for (let ln of vtt.split(/\r?\n/)) {
+        ln = ln.trim();
+        if (!ln || ln === "WEBVTT" || ln.includes("-->") || ln.startsWith("Kind:") || ln.startsWith("Language:")) continue;
+        ln = ln.replace(/<[^>]+>/g, "");
+        if (lines[lines.length - 1] !== ln) lines.push(ln);
+      }
+      const text = lines.join(" ").replace(/\s+/g, " ").trim();
+      if (text.length > 200) return { text };
+      throw new Error("empty transcript");
+    } catch (e) {
+      lastErr = e;
+      if (a < 5) { if (onRetry) onRetry("Text aane me time lag raha hai — phir try kar raha hu (" + (a + 1) + "/5)..."); await sleep(3000); }
     }
   }
   throw lastErr || new Error("caption fetch failed");
 }
 
 async function askAI(prompt) {
-  const r = await fetch(WORKER, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: [{ role: "user", content: prompt }] })
-  });
-  if (!r.ok) throw new Error("AI busy (" + r.status + ")");
-  const d = await r.json();
-  const out = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
-  if (!out) throw new Error("AI empty");
-  return out.trim();
+  let lastErr = null;
+  for (let a = 1; a <= 4; a++) {
+    try {
+      const r = await fetch(WORKER, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [{ role: "user", content: prompt }] })
+      });
+      if (!r.ok) throw new Error("AI busy (" + r.status + ")");
+      const d = await r.json();
+      const out = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+      if (!out) throw new Error("AI empty");
+      return out.trim();
+    } catch (e) { lastErr = e; if (a < 4) await sleep(15000); }
+  }
+  throw lastErr || new Error("AI failed");
 }
 
 function fullPrompt(cfg, transcript) {
@@ -208,7 +226,7 @@ function fullPrompt(cfg, transcript) {
 }
 function chunkPrompt(cfg, part, i, n) {
   return "Ye ek bade YouTube study video ke transcript ka hissa " + (i + 1) + "/" + n + " hai. Sirf is hisse ke point-wise notes banao.\n" +
-    cfg.instruct + "\nTopic ke hisaab se chhote heading aur points rakho. Summary ya IMP mat banao, sirf notes.\n\nTRANSCRIPT (hissa " + (i + 1) + "):\n" + part;
+    cfg.instruct + "\nTopic ke hisaab se chhote heading aur points rakho. Summary ya IMP mat banao, sirf notes. Numbers, formulas aur examples bilkul sahi rakho.\n\nTRANSCRIPT (hissa " + (i + 1) + "):\n" + part;
 }
 function mergePrompt(cfg, chunkNotes) {
   return "Neeche ek YouTube study video ke alag-alag hisso ke notes diye hai. In sab ko milakar:\n" +
@@ -254,20 +272,22 @@ document.getElementById("go").addEventListener("click", async () => {
   const stepList = ["Video ka text (subtitles) la raha hu — kabhi-kabhi 1-2 minute lagta hai, page band mat karna", "AI se notes banwa raha hu", "Notes taiyaar kar raha hu"];
   try {
     setSteps(stepList, 0);
-    const res = await getTranscript(id);
+    statusEl.innerHTML += '<div class="step now" id="retrynote"></div>';
+    const retryNote = msg => { const el = document.getElementById("retrynote"); if (el) el.textContent = msg; };
+    const res = await getTranscript(id, retryNote);
     if (res.none) { showErr("Is video me subtitles (CC) nahi hai, isliye iske notes nahi ban payenge. Koi aisa video try karo jisme CC/subtitle ho — zyadatar study videos me hota hai."); return; }
     setSteps(stepList, 1);
     const cfg = LANGCFG[LANG];
     const tr = res.text;
     let notes;
-    if (tr.length <= 40000) {
+    if (tr.length <= 20000) {
       notes = await askAI(fullPrompt(cfg, tr));
     } else {
       const chunks = [];
       let pos = 0;
       while (pos < tr.length) {
-        let end = Math.min(pos + 28000, tr.length);
-        if (end < tr.length) { const dot = tr.lastIndexOf("। ", end); const dot2 = tr.lastIndexOf(". ", end); end = Math.max(dot, dot2, pos + 20000); if (end <= pos) end = pos + 28000; }
+        let end = Math.min(pos + 14000, tr.length);
+        if (end < tr.length) { const seg = tr.slice(pos, end); const cut = Math.max(seg.lastIndexOf("। "), seg.lastIndexOf(". ")); if (cut > 9000) end = pos + cut + 1; }
         chunks.push(tr.slice(pos, end)); pos = end;
       }
       const parts = [];
