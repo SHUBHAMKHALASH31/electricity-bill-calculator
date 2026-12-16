@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubham Khalas | Cybersecurity Specialist & Ethical Hacker</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#04060f;--card:rgba(255,255,255,.045);--line:rgba(120,180,255,.16);--grn:#2ee6a8;--blu:#4da3ff;--pur:#9b6bff;--txt:#eef2fb;--mut:#9fb0cf}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(700px 420px at 15% -5%,rgba(77,163,255,.22),transparent 60%),radial-gradient(700px 420px at 90% 10%,rgba(155,107,255,.20),transparent 60%),radial-gradient(600px 500px at 50% 110%,rgba(46,230,168,.14),transparent 60%);pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;backdrop-filter:blur(16px);background:rgba(4,6,15,.72);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;letter-spacing:3px}.logo span{color:var(--grn)}
+nav .links a{color:var(--mut);text-decoration:none;margin-left:28px;font-size:14px;letter-spacing:1px}
+nav .links a:hover{color:var(--grn)}
+main{position:relative;z-index:1}
+section{max-width:1180px;margin:auto;padding:110px 6%}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:150px}
+.badge{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);padding:9px 18px;border-radius:40px;font-size:13px;letter-spacing:2px;color:var(--mut);width:max-content}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--grn);box-shadow:0 0 14px var(--grn);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(52px,9vw,104px);line-height:1.02;margin:28px 0 10px;font-weight:700}
+.grad{background:linear-gradient(92deg,var(--grn),var(--blu),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(20px,3.4vw,32px);color:var(--mut);font-weight:500}
+.role b{color:var(--txt)}
+.hero p{max-width:780px;color:var(--mut);line-height:1.9;font-size:17px;margin:26px 0 36px}
+.hero p b{color:var(--txt)}
+.btns{display:flex;gap:16px;flex-wrap:wrap}
+.btn{padding:16px 34px;border-radius:14px;font-weight:600;text-decoration:none;font-size:15px;letter-spacing:.5px;transition:.25s}
+.btn1{background:linear-gradient(92deg,var(--grn),var(--blu));color:#02120b;box-shadow:0 12px 38px rgba(46,230,168,.32)}
+.btn1:hover{transform:translateY(-3px)}
+.btn2{border:1px solid var(--line);color:var(--txt);background:var(--card)}
+.btn2:hover{border-color:var(--grn);color:var(--grn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:64px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;backdrop-filter:blur(10px)}
+.stat h3{font-size:34px}.stat p{color:var(--mut);font-size:13px;letter-spacing:1.5px;margin-top:6px;text-transform:uppercase}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;background:rgba(255,255,255,.02)}
+.marquee div{display:flex;gap:54px;width:max-content;animation:scroll 26s linear infinite;font-family:'JetBrains Mono',monospace;color:var(--mut);font-size:15px;letter-spacing:2px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.kicker{color:var(--grn);letter-spacing:4px;font-size:13px;text-transform:uppercase}
+h2.sec{font-size:clamp(34px,5vw,52px);margin:14px 0 12px}
+.sub{color:var(--mut);margin-bottom:44px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:36px;backdrop-filter:blur(12px);transition:.3s;position:relative;overflow:hidden}
+.card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--grn),var(--blu),var(--pur));opacity:0;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:rgba(46,230,168,.45)}
+.card:hover:before{opacity:1}
+.card .ic{font-size:36px;margin-bottom:18px}
+.card h3{font-size:22px;margin-bottom:12px}
+.card p{color:var(--mut);line-height:1.85;font-size:15px}
+.card a{color:var(--grn);text-decoration:none;font-weight:600}
+.tags{margin-top:20px}.tags span{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:12px;color:var(--mut);margin:0 6px 8px 0;font-family:'JetBrains Mono',monospace}
+.term{background:#070b18;border:1px solid var(--line);border-radius:20px;padding:30px;font-family:'JetBrains Mono',monospace;font-size:14.5px;line-height:2;overflow-x:auto}
+.term .g{color:var(--grn)}.term .b{color:var(--blu)}.term .m{color:var(--mut)}
+.reveal{opacity:0;transform:translateY(34px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+footer{text-align:center;padding:44px 6%;color:var(--mut);border-top:1px solid var(--line);position:relative;z-index:1;font-size:14px}
+@media(max-width:700px){nav .links{display:none}section{padding:80px 6%}}
+</style></head><body>
+<nav><div class="logo">SHUBHAM<span>·SEC</span></div>
+<div class="links"><a href="#about">ABOUT</a><a href="#skills">SKILLS</a><a href="#projects">PROJECTS</a><a href="#training">TRAINING</a><a href="#contact">CONTACT</a></div></nav>
+<main>
+<section class="hero">
+<div class="badge"><span class="dot"></span> OPEN TO OPPORTUNITIES</div>
+<h1>Hello, I am<br><span class="grad">Shubham Khalas</span></h1>
+<div class="role">Cybersecurity Student <b>|</b> Ethical Hacker <b>|</b> Kali Linux</div>
+<p>Cybersecurity student with hands-on skills in <b>malware &amp; threat detection</b>, <b>network security</b> and <b>ethical hacking</b>. I practice in real labs — Kali Linux terminals, Cisco Packet Tracer networks and virtual machines — and I build and publish my own security tools under my name.</p>
+<div class="btns"><a class="btn btn1" href="#projects">Explore My Projects →</a><a class="btn btn2" href="#contact">Get In Touch</a></div>
+<div class="stats">
+<div class="stat"><h3 class="grad">TOPS</h3><p>Cyber Security Diploma</p></div>
+<div class="stat"><h3 class="grad">Kali</h3><p>Linux Lab Practice</p></div>
+<div class="stat"><h3 class="grad">3+</h3><p>Published Projects</p></div>
+<div class="stat"><h3 class="grad">100%</h3><p>Defensive Mindset</p></div>
+</div>
+</section>
+
+<div class="marquee"><div>
+<span>KALI LINUX ✦</span><span>NETWORKING ✦</span><span>MALWARE DETECTION ✦</span><span>THREAT ANALYSIS ✦</span><span>ETHICAL HACKING ✦</span><span>DIGITAL SAFETY ✦</span><span>LINUX ✦</span><span>WINDOWS SECURITY ✦</span>
+<span>KALI LINUX ✦</span><span>NETWORKING ✦</span><span>MALWARE DETECTION ✦</span><span>THREAT ANALYSIS ✦</span><span>ETHICAL HACKING ✦</span><span>DIGITAL SAFETY ✦</span><span>LINUX ✦</span><span>WINDOWS SECURITY ✦</span>
+</div></div>
+
+<section id="about" class="reveal">
+<div class="kicker">Who I Am</div><h2 class="sec">Professional Profile <span class="grad">&amp; Mission</span></h2>
+<p class="sub">Learning how attackers think — to build stronger defenses.</p>
+<div class="grid">
+<div class="card"><div class="ic">🛡️</div><h3>The Mission</h3><p>I am a dedicated cybersecurity student pursuing my <b>Diploma in Cyber Security at TOPS Technologies, Ahmedabad</b>. My focus is proactive security: understanding malware, phishing, ransomware and social engineering before they strike, and engineering resilient defenses against them.</p></div>
+<div class="card"><div class="ic">🧪</div><h3>The Practice</h3><p>Real hands-on labs, every week — Kali Linux terminal commands, steganography, metadata analysis, networking configuration in Cisco Packet Tracer, and threat research with examples and prevention for every attack type.</p></div>
+</div>
+<div class="term" style="margin-top:24px">
+<span class="g">shubham@kali</span><span class="m">:~$</span> whoami<br>
+<span class="b">Shubham Khalas — Cybersecurity Student, Ahmedabad</span><br>
+<span class="g">shubham@kali</span><span class="m">:~$</span> ./mission --run<br>
+<span class="m">Detect threats. Protect people. Keep learning.</span>
+</div>
+</section>
+
+<section id="skills" class="reveal">
+<div class="kicker">Technical Arsenal</div><h2 class="sec">Core Competencies <span class="grad">&amp; Skills</span></h2>
+<p class="sub">Mapped across defense, networking, tools and systems.</p>
+<div class="grid">
+<div class="card"><div class="ic">🛡️</div><h3>Security &amp; Defense</h3><p>Malware &amp; Threat Detection, Ethical Hacking, Threat Analysis, Phishing Awareness, Ransomware Prevention, Social Engineering Defense, Digital Safety.</p>
+<div class="tags"><span>Malware</span><span>Phishing</span><span>Ransomware</span><span>MITM</span><span>SQL Injection</span></div></div>
+<div class="card"><div class="ic">🌐</div><h3>Networking</h3><p>Network Fundamentals, TCP/IP, IP Addressing, Routing &amp; Switching Concepts, Cisco Packet Tracer Labs, Network Configuration &amp; Troubleshooting.</p>
+<div class="tags"><span>TCP/IP</span><span>Packet Tracer</span><span>Routing</span><span>Switching</span></div></div>
+<div class="card"><div class="ic">🐉</div><h3>Tools &amp; Systems</h3><p>Kali Linux, Linux Terminal, Windows Security &amp; Administration, Virtual Machines, Steganography Practice, Photo Metadata Analysis.</p>
+<div class="tags"><span>Kali Linux</span><span>VMware</span><span>Steghide</span><span>ExifTool</span></div></div>
+</div>
+</section>
+
+<section id="projects" class="reveal">
+<div class="kicker">What I've Built</div><h2 class="sec">Projects <span class="grad">&amp; Hands-On Security</span></h2>
+<p class="sub">Real tools, built from scratch and published under my name.</p>
+<div class="grid">
+<div class="card"><div class="ic">💻</div><h3>Shubham OS</h3><p>My own terminal-only Linux OS with custom commands, cumulative verified updates and a one-click installer — designed, built and published by me.</p>
+<div class="tags"><span>Linux</span><span>Terminal</span><span>Open Source</span></div>
+<p style="margin-top:16px"><a href="https://github.com/SHUBHAMKHALASH31/shubham-os-">View on GitHub →</a></p></div>
+<div class="card"><div class="ic">🐉</div><h3>Kali Terminal Simulator</h3><p>A browser terminal that works like real Kali Linux, so students can practice commands safely anywhere — no installation needed.</p>
+<div class="tags"><span>Kali</span><span>Practice Lab</span><span>Web</span></div>
+<p style="margin-top:16px"><a href="https://shubhamkhalash31.github.io/kali-simulator/">Try it live →</a></p></div>
+<div class="card"><div class="ic">🔐</div><h3>Cyber Threats Research</h3><p>Deep research on types of cyber threats — malware, phishing, data breaches, ransomware, insider threats and more — with real examples and prevention.</p>
+<div class="tags"><span>Research</span><span>Threat Intel</span><span>Awareness</span></div></div>
+</div>
+</section>
+
+<section id="training" class="reveal">
+<div class="kicker">Work History</div><h2 class="sec">Industry Training <span class="grad">&amp; Education</span></h2>
+<p class="sub">Structured training with real lab work.</p>
+<div class="grid">
+<div class="card"><div class="ic">🎓</div><h3>Diploma in Cyber Security</h3><p><b>TOPS Technologies, Ahmedabad</b><br>Malware &amp; threat detection, networking, ethical hacking and digital safety — with hands-on practicals and assignments.</p>
+<div class="tags"><span>Current</span><span>Ahmedabad</span></div></div>
+<div class="card"><div class="ic">🧑‍💻</div><h3>Self-Driven Lab Practice</h3><p>Weekly Kali Linux practice, security tutorial videos, and open-source projects published under my own name for other students to learn from.</p>
+<div class="tags"><span>Kali Labs</span><span>Tutorials</span><span>Open Source</span></div></div>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="kicker">Let's Connect</div><h2 class="sec">Get In Touch <span class="grad">With Shubham</span></h2>
+<p class="sub">Interested in hiring, collaborating, or discussing cybersecurity? Drop a message!</p>
+<div class="grid">
+<div class="card"><div class="ic">📧</div><h3>Email</h3><p><a href="mailto:khalashshubham@gmail.com">khalashshubham@gmail.com</a></p></div>
+<div class="card"><div class="ic">📍</div><h3>Location</h3><p>Ahmedabad, Gujarat, India</p></div>
+<div class="card"><div class="ic">🔗</div><h3>Profiles</h3><p><a href="https://github.com/SHUBHAMKHALASH31">GitHub</a> &nbsp;·&nbsp; <a href="https://instagram.com/shubhamkhalash31">Instagram</a></p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Shubham Khalas · Engineered with Cybersecurity &amp; Modern UI Standards</footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body></html>
